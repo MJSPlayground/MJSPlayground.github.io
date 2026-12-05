@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "products": [
+    {
+      "id": "flowcash",
+      "slug": "flowcash",
+      "type": "app",
+      "name": "FlowCash",
+      "description": {
+        "es": "Registra tus ingresos y gastos, organiza tus movimientos y consulta la evolución de tus finanzas.",
+        "en": "Track income and expenses, organize transactions and see how your finances change over time."
+      },
+      "platforms": ["android"],
+      "status": "preview",
+      "featured": true,
+      "promotionEligible": false,
+      "accountRequired": false,
+      "iconUrl": "https://mjsplayground.github.io/assets/products/flowcash/icon.png",
+      "pageUrl": "https://mjsplayground.github.io/apps/flowcash/",
+      "privacyUrl": "https://mjsplayground.github.io/apps/flowcash/privacy/",
+      "supportUrl": "https://mjsplayground.github.io/apps/flowcash/support/",
+      "storeLinks": [],
+      "privacyUpdated": "2026-04-08",
+      "screenshots": [
+        {"url": "https://mjsplayground.github.io/assets/products/flowcash/home.png", "language": "es", "alt": {"es": "Inicio de FlowCash con resumen mensual y movimientos recientes", "en": "FlowCash home with monthly overview and recent transactions"}},
+        {"url": "https://mjsplayground.github.io/assets/products/flowcash/transactions.png", "language": "es", "alt": {"es": "Listado de movimientos filtrados de FlowCash", "en": "FlowCash filtered transaction list"}},
+        {"url": "https://mjsplayground.github.io/assets/products/flowcash/summary.png", "language": "es", "alt": {"es": "Resumen de gastos por categoría de FlowCash", "en": "FlowCash expense breakdown by category"}},
+        {"url": "https://mjsplayground.github.io/assets/products/flowcash/trends.png", "language": "es", "alt": {"es": "Gráfica de evolución de FlowCash", "en": "FlowCash trends chart"}}
+      ],
+      "features": {
+        "es": ["Ingresos y gastos por categorías", "Filtros y resúmenes por periodo", "Gráficas de evolución", "Importación y exportación CSV"],
+        "en": ["Income and expenses by category", "Filters and period summaries", "Trends charts", "CSV import and export"]
+      }
+    }
+  ]
+}
