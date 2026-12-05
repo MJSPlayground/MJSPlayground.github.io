@@ -50,6 +50,8 @@ def validate_catalog():
             raise ValueError("Invalid product type/name/description")
         if p["status"] not in ("preview", "beta", "published", "archived"):
             raise ValueError("Drafts and unknown states must not enter the public catalog")
+        if "statusLabel" in p and not localized(p["statusLabel"]):
+            raise ValueError("Invalid localized status label")
         if not p["platforms"] or not all(isinstance(x, str) and x for x in p["platforms"]):
             raise ValueError("Missing platform")
         base = product_path(p)
@@ -88,6 +90,20 @@ def validate_catalog():
                 raise ValueError("Missing product privacy content")
             if not isinstance(p["features"][lang], list) or not all(isinstance(x, str) and x for x in p["features"][lang]):
                 raise ValueError("Invalid localized features")
+
+    announcements = CATALOG.get("announcements", [])
+    if not isinstance(announcements, list):
+        raise ValueError("Invalid announcements list")
+    for item in announcements:
+        if set(item) != {"id", "name", "type", "platforms", "status", "description"}:
+            raise ValueError("Announcements must be informational only")
+        if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", item["id"]) or item["id"] in ids:
+            raise ValueError("Duplicate/invalid announcement identifier")
+        ids.add(item["id"])
+        if item["status"] != "in-development" or item["type"] not in ("app", "game") or not item["name"].strip() or not localized(item["description"]):
+            raise ValueError("Invalid development announcement")
+        if not item["platforms"] or not all(isinstance(x, str) and x for x in item["platforms"]):
+            raise ValueError("Missing announcement platform")
 
 def motto(lang):
     labels = tr(lang, ("Crear", "Fallar", "Aprender", "Emprender"), ("Create", "Fail", "Learn", "Build"))
@@ -151,6 +167,8 @@ def titleblock(lang, title, desc="", trail=""):
     return f'<div class="page-title">{crumb}<h1>{e(title)}</h1>{f"<p class=lead>{e(desc)}</p>" if desc else ""}</div>'
 
 def status(lang,p):
+    if p.get("statusLabel"):
+        return e(p["statusLabel"][lang])
     return {"preview":tr(lang,"Ficha informativa","Product information"), "beta":tr(lang,"Beta pública","Public beta"),
             "published":tr(lang,"Publicado","Released"), "archived":tr(lang,"Archivado","Archived")}[p["status"]]
 
@@ -183,6 +201,14 @@ def product_card(lang, p, featured=False):
       </div>{image_art(p,lang)}
     </article>'''
 
+def announcements(lang, kind=None):
+    entries = [a for a in CATALOG.get("announcements", []) if kind is None or a["type"] == kind]
+    if not entries:
+        return ""
+    title = tr(lang,"En construcción","In development")
+    cards = "".join(f'<article class="product-card no-shot"><div class="product-copy"><div class="product-name"><div><h3>{e(a["name"])}</h3><p>{e(platform(a))} · {title}</p></div></div><p>{e(a["description"][lang])}</p></div></article>' for a in entries)
+    return f'<section class="section"><div class="section-heading"><h2>{title}</h2></div><div class="catalogue">{cards}</div></section>'
+
 def listing(lang, kind):
     app = kind == "app"
     path = "/apps/" if app else "/games/"
@@ -190,7 +216,7 @@ def listing(lang, kind):
     products = [p for p in CATALOG["products"] if p["type"] == kind and p["status"] != "archived"]
     desc = tr(lang,"Herramientas para el día a día","Tools for everyday life") if app else tr(lang,"Videojuegos independientes","Independent games")
     cards = '<div class="catalogue">' + "".join(product_card(lang,p) for p in products) + '</div>' if products else f'<div class="empty-state"><p>{tr(lang,"Todavía no hay productos anunciados en esta sección.","No products have been announced in this section yet.")}</p></div>'
-    return layout(lang,path,title,f'<div class="wrap">{titleblock(lang,title,desc,title)}<section class="section">{cards}</section></div>',"apps" if app else "games",desc)
+    return layout(lang,path,title,f'<div class="wrap">{titleblock(lang,title,desc,title)}<section class="section">{cards}</section>{announcements(lang,kind)}</div>',"apps" if app else "games",desc)
 
 def home(lang):
     featured = [p for p in CATALOG["products"] if p["featured"] and p["status"] != "archived"]
@@ -204,7 +230,7 @@ def home(lang):
       <div class="hero-text">{motto(lang)}<h1>{title}</h1><p class="lead">{text}</p>
       <div class="actions">{button(route(lang,"/apps/"),tr(lang,"Ver aplicaciones","Explore apps"),True)}{button(route(lang,"/games/"),tr(lang,"Ver videojuegos","Explore games"))}</div></div>
       <div class="brand-art"><img src="/public/images/favicon.png" alt="MJSPlayground" width="1536" height="1024"></div>
-    </section>{feat}
+    </section>{feat}{announcements(lang)}
     <section class="section" id="proyecto"><h2 id="sobre-mi">{tr(lang,"Aprender haciendo","Learning by doing")}</h2><p class="lead">{tr(lang,"MJSPlayground nace de mi pasión por crear, aprender y llevar ideas a la práctica. También es una forma de compartir con mi alumnado el valor de experimentar.","MJSPlayground grew out of my passion for creating, learning and putting ideas into practice. It is also a way to share the value of experimentation with my students.")}</p><div class="actions">{button(route(lang,"/about/"),tr(lang,"Sobre mí","About me"))}</div></section>
     <section class="section" id="contacto"><h2>{tr(lang,"Hablemos","Get in touch")}</h2><p class="lead">{tr(lang,"Escríbeme a","Email me at")}</p><div class="actions"><a href="mailto:{EMAIL}">{EMAIL}</a></div></section>
     </div>'''

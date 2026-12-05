@@ -12,6 +12,7 @@
       },
       "platforms": ["android"],
       "status": "preview",
+      "statusLabel": {"es": "Pendiente de publicación en Google Play", "en": "Pending release on Google Play"},
       "featured": true,
       "promotionEligible": false,
       "accountRequired": false,
@@ -30,6 +31,19 @@
       "features": {
         "es": ["Ingresos y gastos por categorías", "Filtros y resúmenes por periodo", "Gráficas de evolución", "Importación y exportación CSV"],
         "en": ["Income and expenses by category", "Filters and period summaries", "Trends charts", "CSV import and export"]
+      }
+    }
+  ],
+  "announcements": [
+    {
+      "id": "famview",
+      "name": "FamView",
+      "type": "app",
+      "platforms": ["android"],
+      "status": "in-development",
+      "description": {
+        "es": "Una aplicación para organizar la agenda y la planificación familiar.",
+        "en": "An app for organizing family schedules and planning."
       }
     }
   ]

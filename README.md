@@ -22,7 +22,9 @@ No modificar manualmente páginas generadas. Ejecutar el generador y las pruebas
 4. Ejecutar build/check. Revisar contenido, accesibilidad, traducciones, capturas, enlaces y rutas antiguas con el propietario antes de publicar.
 5. Después de despliegue autorizado, verificar en navegador sin sesión ruta principal, catálogo, fichas, políticas y compatibilidad. Registrar versión/URL en el repositorio del producto.
 
-Los consumidores del catálogo deben comprobar `schemaVersion`, estado `published`, `promotionEligible`, compatibilidad de plataforma/audiencia y excluir su propio id; validar destinos HTTPS oficiales, manejar red ausente o datos inválidos sin bloquear la app y no enviar datos de usuarios. Una ficha informativa no equivale a un lanzamiento. Las políticas específicas deben concordar con la implementación real de cada producto.
+Los anuncios de desarrollo expresamente autorizados se registran en la colección separada `announcements` del catálogo: solo nombre, descripción breve bilingüe, tipo, plataforma y estado. Se muestran como texto en el portal, sin ficha, galería, icono ficticio, descargas, promoción ni políticas aún no aprobadas. Pasar a `products` únicamente al preparar los recursos auténticos y contenidos exigidos.
+
+Los consumidores del catálogo deben ignorar `announcements` y comprobar `schemaVersion`, estado `published`, `promotionEligible`, compatibilidad de plataforma/audiencia y excluir su propio id; validar destinos HTTPS oficiales, manejar red ausente o datos inválidos sin bloquear la app y no enviar datos de usuarios. Una ficha informativa no equivale a un lanzamiento. Las políticas específicas deben concordar con la implementación real de cada producto.
 
 ## Identidad visual
 
@@ -30,10 +32,10 @@ Logo y fotografía originales, conservados en `public/images/`. Lema Crear / Fal
 
 ## FlowCash y migración
 
-- Se conservan las imágenes auténticas preparadas originalmente para la tienda: icono oficial y cuatro capturas en español. Se mantuvieron sus bytes originales; los enlaces a descarga y el estado de lanzamiento no se han confirmado, por lo que la ficha es informativa y se excluye de autopromoción.
+- Se conservan las imágenes auténticas preparadas originalmente para la tienda: icono oficial y cuatro capturas en español. Se mantuvieron sus bytes originales; el titular confirma que FlowCash está pendiente de publicación en Google Play. No hay enlace de descarga confirmado, por lo que la ficha es informativa y se excluye de autopromoción.
 - Las URLs `/public/`, `/public/index.html`, `/public/html/flowcash.html` conservan redirección funcional. La política antigua `/public/html/flowcash-privacy.html` permanece directamente legible, con el mismo cuerpo ES y fecha de 8 abril 2026 y canonical a `/apps/flowcash/privacy/`. La versión EN es traducción de revisión de ese texto, no una nueva política aprobada.
 - Antes de integrar en main: confirmar estado de tienda, revisar que las capturas actuales y los datos de demo siguen siendo apropiados, la identificación del responsable, copias de seguridad Android, texto legal ES/EN y aviso de privacidad del portal. No declarar verificada una release ni actualizar los textos legales sin aprobación.
-- Eliminar exclusivamente el uso del antiguo mockup SVG en las nuevas páginas. Los recursos históricos permanecen versionados para no borrar datos sin necesidad. No se publica ningún proyecto adicional.
+- Eliminar exclusivamente el uso del antiguo mockup SVG en las nuevas páginas. Los recursos históricos permanecen versionados para no borrar datos sin necesidad. FamView se anuncia como proyecto en construcción, sin publicar una ficha, material gráfico ni enlace de descarga.
 
 ## Referencia visual y pruebas
 
