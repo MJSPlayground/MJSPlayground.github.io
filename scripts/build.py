@@ -139,8 +139,6 @@ def layout(lang, path, title, body, active="", desc="", canonical=None):
       <div class="footer-links">
         <a href="{route(lang,"/support/")}">{tr(lang,"Contacto","Contact")}</a>
         <a href="{route(lang,"/privacy/")}">{tr(lang,"Privacidad","Privacy")}</a>
-        <a href="https://mjsplayground.itch.io/">itch.io</a>
-        <a href="https://x.com/MJSPlayground90">X</a>
       </div>
     </div>
   </footer>
